@@ -111,7 +111,7 @@ p_ref = {
 V0_init = build_V0_init(compartments, p_ref)
 
 
-# --- Helpers --- maybe need to change the way to scale
+# --- Helpers --- 
 def split_links(conns):
     inertial, resistive = [], []
     for (f, t, R, K, L, beta, one_way) in conns:
@@ -171,7 +171,7 @@ def apply_volume_floor_for_pressure(V, comps, floor_frac=0.2, floor_abs=1e-9, st
     for i, c in enumerate(comps): # enumerate function gives each compartment a position index (starting from 0)
         if getattr(c, "is_ventricle", False):
             continue
-        v_floor = max(c.V0 * floor_frac, c.V0 + floor_abs) # floor_frac would never be used, maybe change the way
+        v_floor = max(c.V0 * floor_frac, c.V0 + floor_abs)
         # why I need to select the max of these two values
         if Veff[i] < v_floor:
             deficit = v_floor - Veff[i]
@@ -246,7 +246,6 @@ def rhs(t, y, comps, connections, idx, valves, valve_eps):
         A[i, j] += -S * alpha[j]
         A[j, j] += S * alpha[j]
         A[j, i] += -S * alpha[i] # implicit treatment of the ventricle's viscous term
-    # A is still an identity matrix, does it make sense?
     # A*dV = b, b = net inflow - outflow (ignore the viscous term). A corrects for viscous terms. (if no compartment has alpha, then dV = b)
 
     # Inertial links:
@@ -378,7 +377,7 @@ sol3 = solve_ivp(
     t_eval=np.linspace(T_START, T_END, 300),
     y0=_y0,
     method="LSODA",
-    rtol=2e-2, # reduced tolerance for LSODA method to reduce time
+    rtol=1e-5, # reduced tolerance for LSODA method to reduce time
     atol=5e-10,
 )
 t_lsoda = sol3.t
