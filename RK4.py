@@ -2,9 +2,6 @@
 import numpy as np
 
 class ExplicitRK4:
-    """
-    A hand-coded, fixed-step explicit 4th-order Runge-Kutta solver.
-    """
     def __init__(self, rtol=None, atol=None):
         pass
 
